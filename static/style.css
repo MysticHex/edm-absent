@@ -1,0 +1,273 @@
+/* ═══════════════════════════════════════════════
+   EDM Laboratory – Sistem Absensi AI
+   Palette: Coral #F25444 · Navy #2B1F6B
+═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --coral:      #F25444;
+  --navy:       #2B1F6B;
+  --navy-dim:   rgba(43, 31, 107, 0.88);
+  --white:      #ffffff;
+  --light-gray: #e8e8ed;
+  --mid-gray:   #9494a8;
+  --dark-bg:    #0e0b1f;
+  --success:    #2dd4a0;
+  --warning:    #f5a623;
+  --mono:       'DM Mono', monospace;
+  --sans:       'DM Sans', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--dark-bg);
+  color: var(--white);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+
+/* ── Layout ──────────────────────────────────── */
+.terminal {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 24px 16px;
+  gap: 16px;
+}
+
+/* ── Header ──────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.header-sub {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--mid-gray);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.header-clock {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: 0.06em;
+}
+
+.header-date {
+  font-size: 0.7rem;
+  color: var(--mid-gray);
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+/* ── Viewport ─────────────────────────────────── */
+.viewport {
+  position: relative;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow:
+    0 0 0 1px rgba(242,84,68,0.06),
+    0 20px 60px rgba(0,0,0,0.6),
+    inset 0 0 80px rgba(0,0,0,0.4);
+}
+
+/* Hanya VIDEO yang di-mirror untuk tampilan selfie */
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1);
+}
+
+/* Canvas TIDAK di-mirror — bbox di-flip manual di JS */
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* TIDAK ada transform: scaleX(-1) di sini */
+}
+
+/* ── Corner brackets ──────────────────────────── */
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+.corner.tl { top: 12px;    left: 12px;  border-top:    2px solid var(--coral); border-left:   2px solid var(--coral); border-radius: 2px 0 0 0; }
+.corner.tr { top: 12px;    right: 12px; border-top:    2px solid var(--coral); border-right:  2px solid var(--coral); border-radius: 0 2px 0 0; }
+.corner.bl { bottom: 44px; left: 12px;  border-bottom: 2px solid var(--coral); border-left:   2px solid var(--coral); border-radius: 0 0 0 2px; }
+.corner.br { bottom: 44px; right: 12px; border-bottom: 2px solid var(--coral); border-right:  2px solid var(--coral); border-radius: 0 0 2px 0; }
+
+/* ── Status panel ─────────────────────────────── */
+.status-panel {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(14, 11, 31, 0.90);
+  backdrop-filter: blur(12px);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  z-index: 10;
+}
+
+.status-panel.hidden   { display: none; }
+.status-panel.fade-out { opacity: 0; }
+
+.status-icon { font-size: 1rem; line-height: 1; }
+
+.status-camera  { color: var(--light-gray); border-color: rgba(255,255,255,0.1); }
+.status-checkin { color: var(--success);    border-color: rgba(45,212,160,0.3);  }
+.status-checkout{ color: var(--warning);    border-color: rgba(245,166,35,0.3);  }
+.status-wait    { color: var(--warning);    border-color: rgba(245,166,35,0.3);  }
+.status-done    { color: var(--coral);      border-color: rgba(242,84,68,0.3);   }
+.status-error   { color: #ff6b6b;           border-color: rgba(255,107,107,0.3); }
+
+/* ── HUD bar ──────────────────────────────────── */
+.hud-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px;
+  background: var(--navy-dim);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  z-index: 5;
+}
+
+.hud-left, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-item {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud-badge {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--coral);
+  background: rgba(242,84,68,0.12);
+  border: 1px solid rgba(242,84,68,0.25);
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--success);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+
+/* ── Footer ───────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-left {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.04em;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.25);
+}
+
+.footer-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+}

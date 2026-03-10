@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDM Laboratory — Sistem Absensi</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="terminal">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-logo">
+        <img src="/static/logo.png" alt="EDM Lab" class="logo" />
+        <div class="header-text">
+          <span class="header-title">EDM Laboratory</span>
+          <span class="header-sub">Sistem Absensi · Pengenalan Wajah AI</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="header-clock" id="clock">--:--:--</span>
+        <span class="header-date" id="date">---</span>
+      </div>
+    </header>
+
+    <!-- ── Viewport kamera ── -->
+    <div class="viewport">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <!-- Panel status -->
+      <div id="status-panel" class="status-panel status-camera">
+        <span id="status-icon" class="status-icon">◎</span>
+        <span id="status-text">Menginisialisasi kamera…</span>
+      </div>
+
+      <!-- HUD bar bawah -->
+      <div class="hud-bar">
+        <div class="hud-left">
+          <div class="hud-dot"></div>
+          <span class="hud-item">Pengenalan Wajah Aktif</span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-badge">InsightFace</span>
+          <span class="hud-item">buffalo_l</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Footer ── -->
+    <footer class="footer">
+      <span class="footer-left">Institut Teknologi Bandung · Laboratorium EDM</span>
+      <div class="footer-right">
+        <span>FastAPI</span>
+        <span class="footer-dot"></span>
+        <span>WebSocket</span>
+        <span class="footer-dot"></span>
+        <span>SQLite</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/static/camera.js"></script>
+  <script>
+    const HARI   = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+    const BULAN  = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+
+    function tick() {
+      const now = new Date();
+      document.getElementById("clock").textContent =
+        now.toLocaleTimeString("id-ID", { hour12: false });
+      document.getElementById("date").textContent =
+        `${HARI[now.getDay()]}, ${now.getDate()} ${BULAN[now.getMonth()]} ${now.getFullYear()}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

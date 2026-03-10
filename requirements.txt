@@ -1,0 +1,7 @@
+opencv-python
+face-recognition
+mediapipe
+numpy<2.0
+fastapi
+uvicorn
+pillow
