@@ -6,6 +6,8 @@ import pickle
 import os
 from insightface.app import FaceAnalysis
 
+os.environ["INSIGHTFACE_HOME"] = "/tmp/.insightface"
+
 EMBEDDINGS_PATH      = "embeddings/insightface.pkl"
 SIMILARITY_THRESHOLD = 0.38
 DETECT_SIZE          = (320, 320)

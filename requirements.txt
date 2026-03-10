@@ -1,7 +1,9 @@
-opencv-python
-face-recognition
-mediapipe
-numpy<2.0
 fastapi
 uvicorn
-pillow
+insightface
+opencv-python-headless
+numpy
+websockets
+python-multipart
+jinja2
+aiofiles

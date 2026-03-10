@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: edm-attendance
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+```
+
+### Step 2 — Handle the embeddings + database
+
+Free Render instances have **no persistent disk** on the free tier, so you need to commit your embeddings file to the repo.
+
+Add this to `.gitignore` — make sure `embeddings/` is NOT ignored:
+```
+attendance.db
+__pycache__/
+*.pyc
+dataset/
